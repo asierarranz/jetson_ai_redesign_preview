@@ -1,0 +1,222 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const { slug } = Astro.params;
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'llama-3-2-jetson-benchmark' } },
+    { params: { slug: 'ollama-vs-nanollm-comparison' } },
+    { params: { slug: 'whisper-realtime-transcription' } },
+    { params: { slug: 'sdxl-jetson-optimization' } },
+    { params: { slug: 'voicecraft-jetson-deployment' } },
+    { params: { slug: 'jetson-ai-ecosystem-2024' } },
+  ];
+}
+
+const posts = [
+  {
+    id: 'llama-3-2-jetson-benchmark',
+    title: 'How we run Llama 3.2 on Jetson: Complete benchmark',
+    subtitle: 'Detailed analysis of Llama 3.2 performance on different Jetson Orin devices',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-15',
+    category: 'Benchmark',
+    readTime: '8 min',
+    tags: ['llama', 'benchmark', 'orin', 'performance']
+  },
+  {
+    id: 'ollama-vs-nanollm-comparison',
+    title: 'Comparison: Ollama vs. NanoLLM on Jetson',
+    subtitle: 'Advantages and disadvantages of each solution for running LLMs on Jetson',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-10',
+    category: 'Comparison',
+    readTime: '12 min',
+    tags: ['ollama', 'nanollm', 'comparison', 'llm']
+  },
+  {
+    id: 'whisper-realtime-transcription',
+    title: 'Real-time transcription with Whisper on Jetson',
+    subtitle: 'Implementation of real-time audio transcription optimized for Jetson',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-08',
+    category: 'Tutorial',
+    readTime: '6 min',
+    tags: ['whisper', 'audio', 'transcription', 'real-time']
+  },
+  {
+    id: 'sdxl-jetson-optimization',
+    title: 'Stable Diffusion XL optimization for Jetson',
+    subtitle: 'Quantization, compression and HW acceleration to speed up SDXL on Jetson',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-05',
+    category: 'Optimization',
+    readTime: '10 min',
+    tags: ['sdxl', 'optimization', 'image', 'generation']
+  },
+  {
+    id: 'voicecraft-jetson-deployment',
+    title: 'VoiceCraft deployment on Jetson: Local voice cloning',
+    subtitle: 'Enable voice cloning and high-quality audio synthesis fully offline',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-03',
+    category: 'Tutorial',
+    readTime: '7 min',
+    tags: ['voicecraft', 'voice', 'cloning', 'synthesis']
+  },
+  {
+    id: 'jetson-ai-ecosystem-2024',
+    title: 'The AI ecosystem on Jetson in 2024',
+    subtitle: 'New tools, frameworks and trends for edge AI application development',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-01',
+    category: 'Analysis',
+    readTime: '15 min',
+    tags: ['ecosystem', 'edge-ai', 'trends', '2024']
+  }
+];
+
+const post = posts.find(p => p.id === slug) || {
+  id: slug,
+  title: 'Blog title',
+  subtitle: 'Blog subtitle',
+  author: 'Jetson AI Lab Team',
+  date: new Date().toISOString().slice(0,10),
+  category: 'Update',
+  readTime: '5 min',
+  tags: ['jetson', 'ai']
+};
+---
+
+<Layout title={post.title} description={post.subtitle}>
+  <section class="bg-nvidia-black text-nvidia-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="bg-nvidia-green text-nvidia-black px-4 py-2 rounded-full text-sm font-semibold">{post.category}</span>
+          <span class="bg-nvidia-gray-600/20 text-nvidia-gray-300 px-4 py-2 rounded-full text-sm font-semibold border border-nvidia-gray-600/30">⏱️ {post.readTime}</span>
+        </div>
+        <h1 class="text-5xl font-bold mb-4 leading-tight">{post.title}</h1>
+        <p class="text-xl text-nvidia-gray-300 max-w-3xl mx-auto">{post.subtitle}</p>
+        <div class="flex items-center justify-center gap-4 text-nvidia-gray-400 mt-6">
+          <span>By {post.author}</span>
+          <span>•</span>
+          <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-nvidia-white rounded-xl shadow-sm border border-nvidia-gray-200 p-8 md:p-12">
+        <div class="prose prose-lg max-w-none">
+          <h2>Blog header</h2>
+          <p>text</p>
+          <p>
+            This page is a temporary mockup that will be replaced by real articles. It serves as a placeholder for navigation and design while the final content is being published.
+          </p>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer tincidunt, neque vitae fringilla pulvinar, augue mauris efficitur velit, non sollicitudin risus nibh eu metus. Vivamus vel risus id justo feugiat gravida. Praesent a sapien mauris. In hac habitasse platea dictumst. Nulla facilisi.
+          </p>
+          <p>
+            Curabitur suscipit, leo sed lacinia consequat, tortor lectus pulvinar ex, nec egestas dolor urna ut sapien. Nunc nec bibendum felis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Vestibulum dignissim erat at congue luctus. Duis non diam commodo, luctus mauris eget, tempor turpis.
+          </p>
+          <p>
+            Sed vel ultricies augue. Pellentesque at porttitor mi. Donec in est id mauris feugiat posuere. Cras faucibus, nibh sit amet tincidunt tempor, metus risus hendrerit enim, a posuere arcu lacus in massa. Integer id luctus lectus. Morbi ultrices urna ac est egestas, a molestie lacus bibendum.
+          </p>
+          <p>
+            Phasellus non velit eget orci dapibus rhoncus. Mauris luctus, tellus sed aliquet facilisis, ex sem venenatis magna, sed facilisis mi ipsum ut arcu. Suspendisse potenti. Donec finibus, odio eget tincidunt varius, ligula arcu interdum est, sed tincidunt metus nisi in augue.
+          </p>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-2">
+          {post.tags.map(tag => (
+            <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-medium border border-nvidia-green/20">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-nvidia-black mb-6">Related Articles</h2>
+        <p class="text-xl text-nvidia-gray-600">Explore more posts about AI on Jetson</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        {posts.filter(p => p.id !== post.id).slice(0,3).map(r => (
+          <a href={`/posts/${r.id}`} class="bg-nvidia-white rounded-xl p-6 shadow-sm border border-nvidia-gray-200 hover:shadow-md transition-shadow duration-200">
+            <div class="flex items-center mb-4">
+              <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-semibold mr-3">{r.category}</span>
+              <span class="text-nvidia-gray-500 text-xs font-medium">⏱️ {r.readTime}</span>
+            </div>
+            <h3 class="text-xl font-semibold text-nvidia-black mb-2">{r.title}</h3>
+            <p class="text-nvidia-gray-600 text-sm">{r.subtitle}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout> 
+
+<style is:global>
+  .prose {
+    color: #374151;
+    max-width: none;
+  }
+  .prose h1 {
+    color: #111827 !important;
+    font-weight: 800 !important;
+    font-size: 2.25rem !important;
+    line-height: 1.2 !important;
+    margin-top: 2.5rem !important;
+    margin-bottom: 1.25rem !important;
+    border-bottom: 3px solid #16A34A !important;
+    padding-bottom: 0.75rem !important;
+  }
+  .prose h2 {
+    color: #16A34A !important;
+    font-weight: 700 !important;
+    font-size: 1.75rem !important;
+    line-height: 1.3 !important;
+    margin-top: 2rem !important;
+    margin-bottom: 1rem !important;
+    border-bottom: 2px solid #16A34A !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .prose p {
+    margin-bottom: 1rem !important;
+    line-height: 1.8 !important;
+    font-size: 1.1rem !important;
+  }
+  .prose ul, .prose ol {
+    margin-bottom: 1.5rem !important;
+    padding-left: 1.5rem !important;
+  }
+  .prose li {
+    margin-bottom: 0.5rem !important;
+    line-height: 1.7 !important;
+    font-size: 1.05rem !important;
+  }
+  .prose code {
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb) !important;
+    padding: 0.2rem 0.45rem !important;
+    border-radius: 0.375rem !important;
+    font-size: 0.9rem !important;
+    color: #dc2626 !important;
+    border: 1px solid #d1d5db !important;
+  }
+  .prose pre {
+    background: linear-gradient(135deg, #1f2937, #111827) !important;
+    color: #f9fafb !important;
+    padding: 1.25rem !important;
+    border-radius: 0.75rem !important;
+    overflow-x: auto !important;
+    margin: 1.5rem 0 !important;
+    border: 1px solid #374151 !important;
+  }
+</style>
+
+

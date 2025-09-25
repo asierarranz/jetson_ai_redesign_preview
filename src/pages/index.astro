@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import homeData from '../content/home.json';
+
+const { features, stats, featuredModels } = homeData;
+---
+
+
+
+<Layout title="Jetson AI Lab - Redesign">
+  <section class="bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="flex-1 text-center lg:text-left">
+        <h1 class="text-4xl md:text-5xl font-nvidia font-bold mb-6 leading-tight">
+          Generative AI at the Edge
+        </h1>
+        <p class="text-lg md:text-xl text-nvidia-dark mb-10 font-nvidia">
+          Bring generative AI to the world with NVIDIA<sup class='align-super text-xs'>®</sup> Jetson™
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="/tutorials" class="bg-nvidia-green text-nvidia-black px-8 py-3 rounded-md font-bold text-base shadow hover:bg-nvidia-green/90 transition-all duration-200">
+            Explore Tutorials
+          </a>
+          <a href="https://discord.gg/nvidia-jetson" target="_blank" rel="noopener" class="border-2 border-nvidia-green text-nvidia-black px-8 py-3 rounded-md font-bold text-base flex items-center gap-2 hover:bg-nvidia-green/10 transition-all duration-200">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.369a19.791 19.791 0 00-4.885-1.515.07.07 0 00-.073.035c-.211.375-.444.864-.608 1.249-1.844-.276-3.68-.276-5.486 0-.163-.393-.405-.874-.617-1.249a.07.07 0 00-.073-.035c-1.67.285-3.29.822-4.885 1.515a.064.064 0 00-.03.027C.533 9.045-.32 13.579.099 18.057a.07.07 0 00.028.048c2.052 1.507 4.042 2.422 5.992 3.029a.07.07 0 00.076-.027c.461-.63.873-1.295 1.226-1.994a.07.07 0 00-.038-.098c-.652-.247-1.27-.549-1.872-.892a.07.07 0 01-.007-.117c.126-.094.252-.192.372-.291a.07.07 0 01.071-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 01.072.009c.12.099.246.198.372.292a.07.07 0 01-.006.117 12.298 12.298 0 01-1.873.891.07.07 0 00-.038.099c.36.698.772 1.362 1.225 1.993a.07.07 0 00.076.028c1.95-.607 3.94-1.522 5.993-3.029a.07.07 0 00.028-.048c.5-5.177-.838-9.673-3.548-13.661a.061.061 0 00-.03-.028zM8.02 15.331c-1.183 0-2.156-1.085-2.156-2.419 0-1.333.955-2.418 2.156-2.418 1.21 0 2.175 1.095 2.156 2.418 0 1.334-.955 2.419-2.156 2.419zm7.974 0c-1.183 0-2.156-1.085-2.156-2.419 0-1.333.955-2.418 2.156-2.418 1.21 0 2.175 1.095 2.156 2.418 0 1.334-.946 2.419-2.156 2.419z"/></svg>
+            Discord
+          </a>
+        </div>
+      </div>
+      <div class="flex-1 flex justify-center lg:justify-end">
+        <img src="https://www.jetson-ai-lab.com/images/jetson-for-dev-ai-labs-icon-2974266-r3_ai-lab-text-generation-28.png" alt="NVIDIA Jetson AI Illustration" class="max-w-[192px] md:max-w-[288px] w-auto h-auto" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Featured Models</h2>
+        <p class="text-xl text-nvidia-gray-600">Latest and most powerful models optimized for Jetson</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        {featuredModels.map((model) => (
+          <div class="bg-nvidia-gray-50 rounded-xl p-4 md:p-6 border border-nvidia-green/10 relative overflow-hidden transition-all duration-200">
+            {model.badge && (
+              <div class="absolute top-0 right-0 bg-nvidia-green text-nvidia-black px-3 py-1 text-xs font-bold rounded-bl-lg">
+                {model.badge}
+              </div>
+            )}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+              <div>
+                <h3 class="text-xl md:text-2xl font-bold text-nvidia-black mb-3 leading-tight">
+                  {model.title}
+                </h3>
+                <p class="text-nvidia-gray-600 mb-4 text-sm md:text-base leading-snug">
+                  {model.description}
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-medium border border-nvidia-green/20 whitespace-nowrap">Jetson Orin Nano</span>
+                  <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-medium border border-nvidia-green/20 whitespace-nowrap">Jetson AGX Orin</span>
+                </div>
+                <a href={model.link} class="inline-flex items-center text-nvidia-green hover:text-nvidia-green/80 font-semibold text-sm transition-colors duration-200">
+                  View details
+                  <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+              <div class="bg-nvidia-white rounded-lg p-4 shadow border border-nvidia-gray-100 text-xs md:text-sm">
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center py-1 border-b border-nvidia-gray-100">
+                    <span class="text-nvidia-gray-600 font-medium">Tokens/s</span>
+                    <span class="font-bold text-nvidia-black">{model.performance.tokensPerSecond}</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1 border-b border-nvidia-gray-100">
+                    <span class="text-nvidia-gray-600 font-medium">Memory</span>
+                    <span class="font-bold text-nvidia-black">{model.performance.memoryUsage}</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1 border-b border-nvidia-gray-100">
+                    <span class="text-nvidia-gray-600 font-medium">Quantization</span>
+                    <span class="font-bold text-nvidia-black">{model.performance.quantization}</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1">
+                    <span class="text-nvidia-gray-600 font-medium">Size</span>
+                    <span class="font-bold text-nvidia-black">{model.performance.modelSize}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        {features.map((feature) => (
+          <div class="bg-nvidia-white rounded-xl p-8 shadow-sm border border-nvidia-gray-200 hover:shadow-md transition-shadow duration-200">
+            <div class="flex items-center mb-6">
+              <div class="w-12 h-12 bg-nvidia-green/10 rounded-lg flex items-center justify-center mr-4">
+                <span class="text-nvidia-green text-2xl">{feature.icon}</span>
+              </div>
+              <h3 class="text-2xl font-semibold text-nvidia-black">{feature.title}</h3>
+            </div>
+            <p class="text-nvidia-gray-600 mb-6 text-lg leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        {stats.map((stat) => (
+          <div>
+            <div class="text-4xl font-bold text-nvidia-green mb-3">{stat.number}</div>
+            <div class="text-nvidia-gray-600 text-lg">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

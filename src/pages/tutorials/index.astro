@@ -1,0 +1,196 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tutorials = [
+  {
+    id: 'ollama-jetson',
+    title: 'Ollama on Jetson: Local LLM Deployment Made Easy',
+    description: 'Deploy and run large language models locally on Jetson devices using Ollama with CUDA support',
+    category: 'Text',
+    difficulty: 'Beginner',
+    duration: '20 min',
+    devices: ['Jetson Thor', 'AGX Orin 64GB', 'AGX Orin 32GB', 'Orin NX 16GB', 'Orin Nano 8GB'],
+    tags: ['ollama', 'llm', 'local', 'cuda', 'llama3', 'phi3'],
+    featured: true
+  },
+  {
+    id: 'llama-cpp',
+    title: 'llama.cpp on Jetson: Local LLMs with CUDA',
+    description: 'Build, run, and serve GGUF models on Jetson with llama.cpp - from a clean flash to first token',
+    category: 'Text',
+    difficulty: 'Beginner',
+    duration: '25 min',
+    devices: ['Jetson Thor', 'AGX Orin 64GB', 'AGX Orin 32GB', 'Orin NX 16GB', 'Orin Nano 8GB'],
+    tags: ['llama.cpp', 'llm', 'gguf', 'cuda', 'qwen', 'nemotron'],
+    featured: true
+  },
+  {
+    id: 'nanovlm-efficient-multimodal',
+    title: 'NanoVLM: Efficient Multimodal AI Pipeline for Jetson',
+    description: 'Run optimized vision-language models on Jetson devices with NanoVLM for high-performance multimodal AI applications',
+    category: 'Multimodal',
+    difficulty: 'Intermediate',
+    duration: '30 min',
+    devices: ['Jetson Thor', 'AGX Orin 64GB', 'AGX Orin 32GB', 'Orin NX 16GB', 'Orin Nano 8GB'],
+    tags: ['nanovlm', 'vlm', 'multimodal', 'llava', 'vila', 'vision', 'mlc'],
+    featured: true
+  },
+  {
+    id: 'gemma2-realtime-translation',
+    title: 'Gemma 2 2B: Real-Time Translation with Whisper',
+    description: 'Build a real-time transcription and translation system using Gemma 2, Whisper, and Jetson Orin Nano',
+    category: 'Multimodal',
+    difficulty: 'Intermediate',
+    duration: '45 min',
+    devices: ['Jetson Thor', 'AGX Orin 64GB', 'AGX Orin 32GB', 'Orin NX 16GB', 'Orin Nano 8GB'],
+    tags: ['gemma2', 'whisper', 'translation', 'real-time', 'llama.cpp'],
+    featured: true
+  },
+  {
+    id: 'whisper-jetson',
+    title: 'Whisper on Jetson: Speech Recognition Made Easy',
+    description: 'Run OpenAI\'s Whisper for automatic speech recognition on Jetson devices',
+    category: 'Audio',
+    difficulty: 'Beginner',
+    duration: '25 min',
+    devices: ['Jetson Thor', 'AGX Orin 64GB', 'AGX Orin 32GB', 'Orin NX 16GB', 'Orin Nano 8GB'],
+    tags: ['whisper', 'speech', 'recognition', 'audio'],
+    featured: false
+  }
+];
+
+const categories = ['All', 'Text', 'Image', 'Audio', 'Multimodal'];
+const difficulties = ['All', 'Easy', 'Intermediate', 'Advanced'];
+---
+
+<Layout title="Tutorials" description="Learn to run generative AI models on Jetson with our step-by-step tutorials">
+  <section class="bg-nvidia-black text-nvidia-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-5xl font-bold mb-6">Tutorials</h1>
+        <p class="text-xl text-nvidia-gray-300 max-w-3xl mx-auto">
+          Learn to run generative AI models on Jetson with step-by-step guides
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-nvidia-white border-b border-nvidia-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-wrap gap-8">
+        <div>
+          <label class="block text-sm font-semibold text-nvidia-gray-700 mb-3">Category</label>
+          <div class="flex flex-wrap gap-3">
+            {categories.map(category => (
+              <button class="px-4 py-2 rounded-lg text-sm font-medium bg-nvidia-gray-100 text-nvidia-gray-700 hover:bg-nvidia-green hover:text-nvidia-black transition-all duration-200">
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-nvidia-gray-700 mb-3">Difficulty</label>
+          <div class="flex flex-wrap gap-3">
+            {difficulties.map(difficulty => (
+              <button class="px-4 py-2 rounded-lg text-sm font-medium bg-nvidia-gray-100 text-nvidia-gray-700 hover:bg-nvidia-green hover:text-nvidia-black transition-all duration-200">
+                {difficulty}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Featured Tutorials</h2>
+        <p class="text-xl text-nvidia-gray-600">The most popular and up-to-date tutorials</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8 mb-20">
+        {tutorials.filter(t => t.featured).map(tutorial => (
+          <div class="bg-nvidia-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 border border-nvidia-gray-200">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-6">
+                <div>
+                  <span class="bg-nvidia-green text-nvidia-black px-3 py-1 rounded-full text-xs font-semibold mb-3 inline-block">
+                    Featured
+                  </span>
+                  <h3 class="text-2xl font-semibold text-nvidia-black mb-3">{tutorial.title}</h3>
+                  <p class="text-nvidia-gray-600 text-base leading-relaxed">{tutorial.description}</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-4 mb-6 text-sm">
+                <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full font-medium border border-nvidia-green/20">{tutorial.category}</span>
+                <span class="bg-nvidia-gray-600/10 text-nvidia-gray-600 px-3 py-1 rounded-full font-medium border border-nvidia-gray-600/20">{tutorial.difficulty}</span>
+                <span class="text-nvidia-gray-500 font-medium">⏱️ {tutorial.duration}</span>
+              </div>
+              
+              <div class="mb-6">
+                <h4 class="text-sm font-semibold text-nvidia-gray-700 mb-3">Compatible devices:</h4>
+                <div class="flex flex-wrap gap-2">
+                  {tutorial.devices.map(device => (
+                    <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-medium border border-nvidia-green/20">{device}</span>
+                  ))}
+                </div>
+              </div>
+              
+              <a href={`/tutorials/${tutorial.id}`} class="inline-flex items-center text-nvidia-green hover:text-nvidia-green/80 font-semibold text-lg transition-colors duration-200">
+                Read tutorial
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">All Tutorials</h2>
+        <p class="text-xl text-nvidia-gray-600">Explore our complete collection of guides</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {tutorials.map(tutorial => (
+          <div class="bg-nvidia-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 border border-nvidia-gray-200">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-6">
+                <div>
+                  <h3 class="text-xl font-semibold text-nvidia-black mb-3">{tutorial.title}</h3>
+                  <p class="text-nvidia-gray-600 text-base leading-relaxed">{tutorial.description}</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-3 mb-6 text-sm">
+                <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full font-medium border border-nvidia-green/20">{tutorial.category}</span>
+                <span class="bg-nvidia-gray-600/10 text-nvidia-gray-600 px-3 py-1 rounded-full font-medium border border-nvidia-gray-600/20">{tutorial.difficulty}</span>
+                <span class="text-nvidia-gray-500 font-medium">⏱️ {tutorial.duration}</span>
+              </div>
+              
+              <div class="mb-6">
+                <div class="flex flex-wrap gap-2">
+                  {tutorial.devices.map(device => (
+                    <span class="bg-nvidia-green/10 text-nvidia-green px-3 py-1 rounded-full text-xs font-medium border border-nvidia-green/20">{device}</span>
+                  ))}
+                </div>
+              </div>
+              
+              <a href={`/tutorials/${tutorial.id}`} class="block w-full bg-nvidia-green text-nvidia-black text-center py-3 rounded-lg font-semibold hover:bg-nvidia-green/90 transition-all duration-200">
+                View Tutorial
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+</Layout> 

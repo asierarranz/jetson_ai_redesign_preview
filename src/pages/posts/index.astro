@@ -1,0 +1,220 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const posts = [
+  {
+    id: 'llama-3-2-jetson-benchmark',
+    title: 'How we run Llama 3.2 on Jetson: Complete benchmark',
+    excerpt: 'Detailed analysis of Llama 3.2 performance on different Jetson Orin devices, including optimizations and comparisons with other models',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-15',
+    category: 'Benchmark',
+    readTime: '8 min',
+    featured: true,
+    tags: ['llama', 'benchmark', 'orin', 'performance']
+  },
+  {
+    id: 'ollama-vs-nanollm-comparison',
+    title: 'Comparison: Ollama vs. NanoLLM on Jetson',
+    excerpt: 'Comparative analysis between Ollama and NanoLLM for running language models on Jetson devices, advantages and disadvantages of each solution',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-10',
+    category: 'Comparison',
+    readTime: '12 min',
+    featured: true,
+    tags: ['ollama', 'nanollm', 'comparison', 'llm']
+  },
+  {
+    id: 'whisper-realtime-transcription',
+    title: 'Real-time transcription with Whisper on Jetson',
+    excerpt: 'Implementation of real-time audio transcription using OpenAI Whisper optimized for Jetson, use cases and practical applications',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-08',
+    category: 'Tutorial',
+    readTime: '6 min',
+    featured: false,
+    tags: ['whisper', 'audio', 'transcription', 'real-time']
+  },
+  {
+    id: 'sdxl-jetson-optimization',
+    title: 'Stable Diffusion XL optimization for Jetson',
+    excerpt: 'Advanced techniques to optimize SDXL performance on Jetson, including quantization, compression and hardware acceleration',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-05',
+    category: 'Optimization',
+    readTime: '10 min',
+    featured: false,
+    tags: ['sdxl', 'optimization', 'image', 'generation']
+  },
+  {
+    id: 'voicecraft-jetson-deployment',
+    title: 'VoiceCraft deployment on Jetson: Local voice cloning',
+    excerpt: 'Complete guide to implement VoiceCraft on Jetson, enabling voice cloning and high-quality audio synthesis without internet connection',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-03',
+    category: 'Tutorial',
+    readTime: '7 min',
+    featured: false,
+    tags: ['voicecraft', 'voice', 'cloning', 'synthesis']
+  },
+  {
+    id: 'jetson-ai-ecosystem-2024',
+    title: 'The AI ecosystem on Jetson in 2024',
+    excerpt: 'Summary of the current state of the AI ecosystem on Jetson, new tools, frameworks and trends for edge AI application development',
+    author: 'Jetson AI Lab Team',
+    date: '2024-01-01',
+    category: 'Analysis',
+    readTime: '15 min',
+    featured: false,
+    tags: ['ecosystem', 'edge-ai', 'trends', '2024']
+  }
+];
+
+const categories = ['All', 'Benchmark', 'Comparison', 'Tutorial', 'Optimization', 'Analysis'];
+---
+
+<Layout title="Blog" description="Latest updates, benchmarks and technical articles about generative AI on Jetson">
+  <section class="bg-nvidia-black text-nvidia-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-5xl font-bold mb-6">Blog & Updates</h1>
+        <p class="text-xl text-nvidia-gray-300 max-w-3xl mx-auto">
+          Latest updates, benchmarks and technical articles about generative AI on Jetson
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-nvidia-white border-b border-nvidia-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-wrap gap-3">
+        {categories.map(category => (
+          <button class="px-6 py-3 rounded-lg text-sm font-medium bg-nvidia-gray-100 text-nvidia-gray-700 hover:bg-nvidia-green hover:text-nvidia-black transition-all duration-200">
+            {category}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Featured Articles</h2>
+        <p class="text-xl text-nvidia-gray-600">The most popular and relevant posts</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8 mb-20">
+        {posts.filter(p => p.featured).map(post => (
+          <article class="bg-nvidia-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 border border-nvidia-gray-200">
+            <div class="p-8">
+              <div class="flex items-center space-x-3 mb-6">
+                <span class="bg-nvidia-green text-nvidia-black px-3 py-1 rounded-full text-xs font-semibold">
+                  {post.category}
+                </span>
+                <span class="text-nvidia-gray-500 text-sm font-medium">⏱️ {post.readTime}</span>
+              </div>
+              
+              <h3 class="text-2xl font-semibold text-nvidia-black mb-4">{post.title}</h3>
+              <p class="text-nvidia-gray-600 mb-6 text-base leading-relaxed">{post.excerpt}</p>
+              
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 bg-nvidia-green/10 rounded-full flex items-center justify-center">
+                    <span class="text-nvidia-green text-sm font-semibold">J</span>
+                  </div>
+                  <span class="text-sm text-nvidia-gray-600 font-medium">{post.author}</span>
+                </div>
+                <time class="text-sm text-nvidia-gray-500 font-medium">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+              </div>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                {post.tags.map(tag => (
+                  <span class="bg-nvidia-gray-100 text-nvidia-gray-700 px-3 py-1 rounded-full text-xs font-medium">{tag}</span>
+                ))}
+              </div>
+              
+              <a href={`/posts/${post.id}`} class="inline-flex items-center text-nvidia-green hover:text-nvidia-green/80 font-semibold text-lg transition-colors duration-200">
+                Read article
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">All Articles</h2>
+        <p class="text-xl text-nvidia-gray-600">Explore our complete content collection</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map(post => (
+          <article class="bg-nvidia-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-200 border border-nvidia-gray-200">
+            <div class="p-8">
+              <div class="flex items-center space-x-3 mb-6">
+                <span class="bg-nvidia-green text-nvidia-black px-3 py-1 rounded-full text-xs font-semibold">
+                  {post.category}
+                </span>
+                <span class="text-nvidia-gray-500 text-sm font-medium">⏱️ {post.readTime}</span>
+              </div>
+              
+              <h3 class="text-xl font-semibold text-nvidia-black mb-4">{post.title}</h3>
+              <p class="text-nvidia-gray-600 text-base mb-6 leading-relaxed">{post.excerpt}</p>
+              
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-nvidia-green/10 rounded-full flex items-center justify-center">
+                    <span class="text-nvidia-green text-xs font-semibold">J</span>
+                  </div>
+                  <span class="text-sm text-nvidia-gray-600 font-medium">{post.author}</span>
+                </div>
+                <time class="text-sm text-nvidia-gray-500 font-medium">{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</time>
+              </div>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                {post.tags.slice(0, 3).map(tag => (
+                  <span class="bg-nvidia-gray-100 text-nvidia-gray-700 px-3 py-1 rounded-full text-xs font-medium">{tag}</span>
+                ))}
+              </div>
+              
+              <a href={`/posts/${post.id}`} class="block w-full bg-nvidia-green text-nvidia-black text-center py-3 rounded-lg font-semibold hover:bg-nvidia-green/90 transition-all duration-200">
+                Read Article
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="bg-nvidia-white rounded-2xl p-12 shadow-sm border border-nvidia-gray-200">
+        <h2 class="text-3xl font-bold text-nvidia-black mb-6">Stay Updated</h2>
+        <p class="text-nvidia-gray-600 mb-8 text-lg leading-relaxed">
+          Get the latest updates about AI models, benchmarks and tutorials directly in your email
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input 
+            type="email" 
+            placeholder="Your email" 
+            class="flex-1 px-6 py-4 border border-nvidia-gray-300 rounded-lg focus:ring-2 focus:ring-nvidia-green focus:border-transparent text-base"
+          >
+          <button class="bg-nvidia-green text-nvidia-black px-8 py-4 rounded-lg font-semibold hover:bg-nvidia-green/90 transition-all duration-200 text-base">
+            Subscribe
+          </button>
+        </div>
+        <p class="text-sm text-nvidia-gray-500 mt-6">
+          No spam. Only relevant content about AI on Jetson.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout> 

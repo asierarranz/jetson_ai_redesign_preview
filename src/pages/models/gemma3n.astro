@@ -1,0 +1,363 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Gemma 3n" description="Google's efficient models designed for everyday devices with selective parameter activation technology">
+  <section class="bg-nvidia-black text-nvidia-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center space-x-3 mb-6">
+            <span class="bg-nvidia-green text-nvidia-black px-4 py-2 rounded-full text-sm font-semibold">New</span>
+            <span class="text-nvidia-gray-300 font-semibold text-lg">Text</span>
+          </div>
+          <h1 class="text-5xl font-bold mb-6">Gemma 3n</h1>
+          <p class="text-xl text-nvidia-gray-300 mb-8 leading-relaxed">
+            Google's efficient models designed for everyday devices such as laptops, tablets or phones. 
+            These models were trained with data in over 140 spoken languages.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-8">
+            <span class="bg-nvidia-green/10 text-nvidia-green px-4 py-2 rounded-full text-sm font-medium border border-nvidia-green/20">Orin Nano</span>
+            <span class="bg-nvidia-green/10 text-nvidia-green px-4 py-2 rounded-full text-sm font-medium border border-nvidia-green/20">Orin NX</span>
+            <span class="bg-nvidia-green/10 text-nvidia-green px-4 py-2 rounded-full text-sm font-medium border border-nvidia-green/20">Orin AGX</span>
+          </div>
+          <a href="/tutorials/gemma3n-setup" class="inline-flex items-center bg-nvidia-green text-nvidia-black px-8 py-4 rounded-lg font-semibold hover:bg-nvidia-green/90 transition-all duration-200 text-lg">
+            View Tutorial
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="bg-nvidia-gray-800 rounded-xl p-8 border border-nvidia-gray-700">
+          <div class="space-y-6">
+            <div class="flex justify-between items-center py-3 border-b border-nvidia-gray-700">
+              <span class="text-nvidia-gray-300 font-medium">Tokens/s</span>
+              <span class="font-bold text-nvidia-white">25-35</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-nvidia-gray-700">
+              <span class="text-nvidia-gray-300 font-medium">Memory</span>
+              <span class="font-bold text-nvidia-white">4GB RAM</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-nvidia-gray-700">
+              <span class="text-nvidia-gray-300 font-medium">Precision</span>
+              <span class="font-bold text-nvidia-white">FP16</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-nvidia-gray-700">
+              <span class="text-nvidia-gray-300 font-medium">Size</span>
+              <span class="font-bold text-nvidia-white">2.1GB</span>
+            </div>
+            <div class="flex justify-between items-center py-3">
+              <span class="text-nvidia-gray-300 font-medium">Languages</span>
+              <span class="font-bold text-nvidia-white">140+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Key Features</h2>
+        <p class="text-xl text-nvidia-gray-600">Discover the unique capabilities of Gemma 3n</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-20 h-20 bg-nvidia-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-nvidia-green text-3xl">⚡</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-4">Selective Parameter Activation</h3>
+          <p class="text-nvidia-gray-600 text-lg leading-relaxed">
+            Uses selective parameter activation technology to reduce resource requirements, operating at effective sizes of 2B and 4B parameters.
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-nvidia-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-nvidia-green text-3xl">🌍</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-4">Multilingual Support</h3>
+          <p class="text-nvidia-gray-600 text-lg leading-relaxed">
+            Trained with data in over 140 spoken languages, making it versatile for global applications.
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-nvidia-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-nvidia-green text-3xl">📱</span>
+          </div>
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-4">Everyday Device Optimized</h3>
+          <p class="text-nvidia-gray-600 text-lg leading-relaxed">
+            Designed for efficient execution on everyday devices such as laptops, tablets, and phones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Model Variants</h2>
+        <p class="text-xl text-nvidia-gray-600">Choose your preferred model size and run it on your Jetson</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-nvidia-white rounded-xl p-8 shadow-sm border border-nvidia-gray-200">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 bg-nvidia-green/10 rounded-lg flex items-center justify-center mr-4">
+              <span class="text-nvidia-green text-2xl font-bold">2B</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-nvidia-black">Effective 2B</h3>
+              <p class="text-nvidia-gray-600">Lightweight variant for resource-constrained devices</p>
+            </div>
+          </div>
+          
+          <div class="space-y-4 mb-8">
+            <div class="flex justify-between items-center py-2 border-b border-nvidia-gray-100">
+              <span class="text-nvidia-gray-500 font-medium">Memory Usage:</span>
+              <span class="font-semibold text-nvidia-black">2GB RAM</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-nvidia-gray-100">
+              <span class="text-nvidia-gray-500 font-medium">Performance:</span>
+              <span class="font-semibold text-nvidia-black">30-35 tokens/s</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-nvidia-gray-500 font-medium">Model Size:</span>
+              <span class="font-semibold text-nvidia-black">1.2GB</span>
+            </div>
+          </div>
+          
+          <div class="bg-nvidia-black text-nvidia-green p-4 rounded-lg font-mono text-sm">
+            <div class="mb-2"># Run Effective 2B model</div>
+            <div>ollama run gemma3n:e2b</div>
+          </div>
+        </div>
+        
+        <div class="bg-nvidia-white rounded-xl p-8 shadow-sm border border-nvidia-gray-200">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 bg-nvidia-green/10 rounded-lg flex items-center justify-center mr-4">
+              <span class="text-nvidia-green text-2xl font-bold">4B</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-nvidia-black">Effective 4B</h3>
+              <p class="text-nvidia-gray-600">Balanced variant for better performance</p>
+            </div>
+          </div>
+          
+          <div class="space-y-4 mb-8">
+            <div class="flex justify-between items-center py-2 border-b border-nvidia-gray-100">
+              <span class="text-nvidia-gray-500 font-medium">Memory Usage:</span>
+              <span class="font-semibold text-nvidia-black">4GB RAM</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-nvidia-gray-100">
+              <span class="text-nvidia-gray-500 font-medium">Performance:</span>
+              <span class="font-semibold text-nvidia-black">25-30 tokens/s</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-nvidia-gray-500 font-medium">Model Size:</span>
+              <span class="font-semibold text-nvidia-black">2.1GB</span>
+            </div>
+          </div>
+          
+          <div class="bg-nvidia-black text-nvidia-green p-4 rounded-lg font-mono text-sm">
+            <div class="mb-2"># Run Effective 4B model</div>
+            <div>ollama run gemma3n:e4b</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Use Cases</h2>
+        <p class="text-xl text-nvidia-gray-600">Practical applications for Gemma 3n</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-nvidia-gray-50 rounded-xl p-8 border border-nvidia-gray-200">
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Multilingual Applications</h3>
+          <ul class="space-y-3 text-nvidia-gray-600 text-lg">
+            <li>• Global content generation</li>
+            <li>• Cross-language translation</li>
+            <li>• International customer support</li>
+            <li>• Multilingual documentation</li>
+          </ul>
+        </div>
+        
+        <div class="bg-nvidia-gray-50 rounded-xl p-8 border border-nvidia-gray-200">
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Edge Computing</h3>
+          <ul class="space-y-3 text-nvidia-gray-600 text-lg">
+            <li>• Mobile applications</li>
+            <li>• IoT device integration</li>
+            <li>• Offline text processing</li>
+            <li>• Real-time language tasks</li>
+          </ul>
+        </div>
+        
+        <div class="bg-nvidia-gray-50 rounded-xl p-8 border border-nvidia-gray-200">
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Resource-Constrained Environments</h3>
+          <ul class="space-y-3 text-nvidia-gray-600 text-lg">
+            <li>• Laptop applications</li>
+            <li>• Tablet-based solutions</li>
+            <li>• Embedded systems</li>
+            <li>• Low-power devices</li>
+          </ul>
+        </div>
+        
+        <div class="bg-nvidia-gray-50 rounded-xl p-8 border border-nvidia-gray-200">
+          <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Content Generation</h3>
+          <ul class="space-y-3 text-nvidia-gray-600 text-lg">
+            <li>• Text summarization</li>
+            <li>• Creative writing</li>
+            <li>• Code generation</li>
+            <li>• Email composition</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Performance</h2>
+        <p class="text-xl text-nvidia-gray-600">Detailed benchmarks on different Jetson devices</p>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="border-b border-nvidia-gray-200">
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Device</th>
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Model</th>
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Tokens/s</th>
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Memory</th>
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Quantization</th>
+              <th class="text-left py-4 px-6 font-semibold text-nvidia-black text-lg">Model Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-nvidia-gray-100 hover:bg-nvidia-gray-50 transition-colors duration-200">
+              <td class="py-4 px-6 font-semibold text-nvidia-black">Jetson Orin Nano (8GB)</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">Gemma 3n E2B</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">30-35</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">2GB</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">4-bit (GPTQ)</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">1.2GB</td>
+            </tr>
+            <tr class="border-b border-nvidia-gray-100 hover:bg-nvidia-gray-50 transition-colors duration-200">
+              <td class="py-4 px-6 font-semibold text-nvidia-black">Jetson Orin NX (16GB)</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">Gemma 3n E4B</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">25-30</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">4GB</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">4-bit (GPTQ)</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">2.1GB</td>
+            </tr>
+            <tr class="border-b border-nvidia-gray-100 hover:bg-nvidia-gray-50 transition-colors duration-200">
+              <td class="py-4 px-6 font-semibold text-nvidia-black">Jetson Orin AGX (32GB)</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">Gemma 3n E4B</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">30-35</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">4GB</td>
+              <td class="py-4 px-6 text-nvidia-gray-700">4s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Quick Installation</h2>
+        <p class="text-xl text-nvidia-gray-600">Get started in less than 2 minutes</p>
+      </div>
+      
+      <div class="bg-nvidia-gray-50 rounded-xl p-12 border border-nvidia-gray-200">
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Requirements</h3>
+            <ul class="space-y-3 text-nvidia-gray-600 text-lg">
+              <li>• Jetson Orin (Nano/NX/AGX)</li>
+              <li>• JetPack 5.1+</li>
+              <li>• 2GB RAM minimum (E2B)</li>
+              <li>• 4GB RAM minimum (E4B)</li>
+              <li>• Ollama installed</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-2xl font-semibold text-nvidia-black mb-6">Installation commands</h3>
+            <div class="bg-nvidia-black text-nvidia-green p-6 rounded-lg font-mono text-base">
+              <div class="mb-3"># Install Ollama (if not already installed)</div>
+              <div class="mb-3">curl -fsSL https://ollama.ai/install.sh | sh</div>
+              <div class="mb-3"># Run Effective 2B model</div>
+              <div class="mb-3">ollama run gemma3n:e2b</div>
+              <div class="mb-3"># Or run Effective 4B model</div>
+              <div>ollama run gemma3n:e4b</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+          <a href="/tutorials/ollama-jetson" class="inline-flex items-center bg-nvidia-green text-nvidia-black px-8 py-4 rounded-lg font-semibold hover:bg-nvidia-green/90 transition-all duration-200 text-lg">
+            View Ollama Tutorial
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-nvidia-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-nvidia-black mb-6">Related Models</h2>
+        <p class="text-xl text-nvidia-gray-600">Explore other models optimized for Jetson</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <a href="/models/llama4" class="bg-nvidia-white rounded-xl p-8 hover:bg-nvidia-gray-50 transition-all duration-200 border border-nvidia-gray-200">
+          <div class="flex items-center space-x-4 mb-6">
+            <span class="text-3xl">🦙</span>
+            <div>
+              <h3 class="text-xl font-semibold text-nvidia-black">Llama 4</h3>
+              <span class="text-sm text-nvidia-gray-500 font-medium">Multimodal</span>
+            </div>
+          </div>
+          <p class="text-nvidia-gray-600 text-base leading-relaxed">Meta's latest multimodal AI models</p>
+        </a>
+        
+        <a href="/models/llama-3-2" class="bg-nvidia-white rounded-xl p-8 hover:bg-nvidia-gray-50 transition-all duration-200 border border-nvidia-gray-200">
+          <div class="flex items-center space-x-4 mb-6">
+            <span class="text-3xl">💬</span>
+            <div>
+              <h3 class="text-xl font-semibold text-nvidia-black">Llama 3.2</h3>
+              <span class="text-sm text-nvidia-gray-500 font-medium">Text</span>
+            </div>
+          </div>
+          <p class="text-nvidia-gray-600 text-base leading-relaxed">Language model optimized for Jetson</p>
+        </a>
+        
+        <a href="/models/gemma-2" class="bg-nvidia-white rounded-xl p-8 hover:bg-nvidia-gray-50 transition-all duration-200 border border-nvidia-gray-200">
+          <div class="flex items-center space-x-4 mb-6">
+            <span class="text-3xl">💎</span>
+            <div>
+              <h3 class="text-xl font-semibold text-nvidia-black">Gemma 2</h3>
+              <span class="text-sm text-nvidia-gray-500 font-medium">Text</span>
+            </div>
+          </div>
+          <p class="text-nvidia-gray-600 text-base leading-relaxed">Google's lightweight model</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout> 

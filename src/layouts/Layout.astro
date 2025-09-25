@@ -1,0 +1,108 @@
+---
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Experience the latest generative AI models optimized for Jetson. Run locally, without depending on the cloud." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <title>{title} | Jetson AI Lab - Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @font-face {
+        font-family: 'NVIDIA Sans';
+        src: url('https://www.nvidia.com/fonts/nvidia-sans.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'NVIDIA Sans';
+        src: url('https://www.nvidia.com/fonts/nvidia-sans-bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+  </head>
+  <body class="bg-nvidia-white text-nvidia-black">
+    <header class="bg-nvidia-white border-b border-nvidia-gray-200 sticky top-0 z-50">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <a href="/" class="flex items-center">
+              <span class="text-2xl font-nvidia font-bold text-nvidia-black">Jetson AI Lab - Redesign</span>
+            </a>
+          </div>
+          <div class="hidden md:flex items-center space-x-1">
+            <a href="/" class="text-nvidia-black hover:text-nvidia-green hover:bg-nvidia-gray-50 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200">Home</a>
+            <a href="/models" class="text-nvidia-black hover:text-nvidia-green hover:bg-nvidia-gray-50 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200">Models</a>
+            <a href="/tutorials" class="text-nvidia-black hover:text-nvidia-green hover:bg-nvidia-gray-50 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200">Tutorials</a>
+            <a href="/posts" class="text-nvidia-black hover:text-nvidia-green hover:bg-nvidia-gray-50 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200">Blog</a>
+          </div>
+          <div class="md:hidden flex items-center">
+            <button class="text-nvidia-black hover:text-nvidia-green p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="min-h-screen">
+      <slot />
+    </main>
+
+    <footer class="bg-nvidia-black text-nvidia-white">
+      <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center mb-6">
+              <span class="text-2xl font-nvidia font-bold">Jetson AI Lab - Redesign</span>
+            </div>
+            <p class="text-nvidia-gray-300 mb-6 text-lg leading-relaxed">
+              Experience the latest generative AI models optimized for Jetson. 
+              Run locally, without depending on the cloud.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-nvidia-gray-300 tracking-wider uppercase mb-6">Resources</h3>
+            <ul class="space-y-3">
+              <li><a href="/models" class="text-nvidia-gray-300 hover:text-nvidia-white transition-colors duration-200">Models</a></li>
+              <li><a href="/tutorials" class="text-nvidia-gray-300 hover:text-nvidia-white transition-colors duration-200">Tutorials</a></li>
+              <li><a href="/posts" class="text-nvidia-gray-300 hover:text-nvidia-white transition-colors duration-200">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-nvidia-gray-300 tracking-wider uppercase mb-6">NVIDIA</h3>
+            <ul class="space-y-3">
+              <li><a href="https://developer.nvidia.com" class="text-nvidia-gray-300 hover:text-nvidia-white transition-colors duration-200">Developer Portal</a></li>
+              <li><a href="https://www.nvidia.com" class="text-nvidia-gray-300 hover:text-nvidia-white transition-colors duration-200">NVIDIA.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-nvidia-gray-700">
+          <p class="text-nvidia-gray-400 text-sm text-center">
+            © 2025 NVIDIA Corporation. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+    
+  </body>
+</html> 
